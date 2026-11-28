@@ -94,10 +94,10 @@ describe("Hebrew hidden day-visitor tier (Sun-Wed, no room, 6 meals)", () => {
 describe("Hebrew hidden partial-stay tier (room for 4, 3 days / 2 nights Mon-Wed)", () => {
   const tier = registrationConfig.tiers.find((t) => t.id === "EGN_2026_Partial_2N");
 
-  it("exists, is hidden, is the fixed 2,250 NIS price, and comes to Ein Gedi", () => {
+  it("exists, is hidden, is the fixed 1,875 NIS price, and comes to Ein Gedi", () => {
     expect(tier).toBeTruthy();
     expect(tier!.hidden).toBe(true);
-    expect(tier!.priceValue).toBe(2250);
+    expect(tier!.priceValue).toBe(1875);
     expect(tier!.openAmount).toBeFalsy();
     expect(registrationConfig.residentialTierIds).toContain("EGN_2026_Partial_2N");
   });
