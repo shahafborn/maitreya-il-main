@@ -99,7 +99,7 @@ const TRAINING_TIER: RoomType = "EGN_2026_Quad_Training";
 /** Day visitor, no room, Sun-Wed 6-9.12, 6 meals (Sun dinner .. Wed lunch), 600 NIS (Shahaf, 22.11, for Shmuel Shaul; 800 -> 600 on 28.11). Link only: `?ticket=<DAYVISIT_KEY>`. */
 const DAYVISIT_KEY = "yom-a4m8";
 const DAYVISIT_TIER: RoomType = "EGN_2026_DayVisit_4";
-/** Partial stay, room for 4, 2 nights Mon-Wed 7-9.12, full board, 1,500 NIS (Shahaf, 28.11, for Idit Pelleg). Link only: `?ticket=<PARTIAL2N_KEY>`. */
+/** Partial stay, room for 4, 3 days / 2 nights Mon-Wed 7-9.12, full board, 2,250 NIS (750 a day) (Shahaf, 28.11, for Idit Pelleg). Link only: `?ticket=<PARTIAL2N_KEY>`. */
 const PARTIAL2N_KEY = "lina-2-n5c2";
 const PARTIAL2N_TIER: RoomType = "EGN_2026_Partial_2N";
 
@@ -209,8 +209,8 @@ export const registrationConfig: RegistrationConfig = {
     { id: "EGN_2026_Quad_Training", title: "לינה בחדר ל-4, כל הריטריט", note: "6 לילות, ארוחות מלאות | עד 5 תשלומים", lockedHighlight: "בקבלה ייכתב: השתלמות מקצועית", hidden: true, priceDisplay: "3,950", priceValue: 3950, currencySymbol: "₪" },
     // Day visitor, no room, Sunday-Wednesday 6-9.12, lunch and dinner. Link only.
     { id: "EGN_2026_DayVisit_4", title: "ללא לינה, ראשון-רביעי 6-9.12", note: "4 ימים, 6 ארוחות: מערב ראשון עד צהרי רביעי | עד 2 תשלומים", hidden: true, priceDisplay: "600", priceValue: 600, currencySymbol: "₪" },
-    // Partial stay: room for 4, 2 nights Monday-Wednesday 7-9.12, full board. Link only.
-    { id: "EGN_2026_Partial_2N", title: "לינה בחדר ל-4, שני-רביעי 7-9.12", note: "2 לילות, ארוחות מלאות | עד 2 תשלומים", hidden: true, priceDisplay: "1,500", priceValue: 1500, currencySymbol: "₪" },
+    // Partial stay: room for 4, 3 days / 2 nights Monday-Wednesday 7-9.12, full board. Link only.
+    { id: "EGN_2026_Partial_2N", title: "לינה בחדר ל-4, שני-רביעי 7-9.12", note: "3 ימים, 2 לילות, ארוחות מלאות | עד 2 תשלומים", hidden: true, priceDisplay: "2,250", priceValue: 2250, currencySymbol: "₪" },
     { id: "EGN_2026_Zoom", title: "השתתפות בזום, כל הריטריט", note: "כל המפגשים בשידור חי, כולל ההקלטות | עד 5 תשלומים", hidden: true, priceDisplay: "650", priceValue: 650, currencySymbol: "₪" },
     {
       id: "EGN_2026_Test",
