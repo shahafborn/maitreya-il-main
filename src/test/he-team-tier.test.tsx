@@ -79,13 +79,13 @@ describe("Hebrew hidden professional-training room-for-4 tier", () => {
   });
 });
 
-describe("Hebrew hidden day-visitor tier (Sun-Wed, no room, lunch and dinner)", () => {
+describe("Hebrew hidden day-visitor tier (Sun-Wed, no room, 6 meals)", () => {
   const tier = registrationConfig.tiers.find((t) => t.id === "EGN_2026_DayVisit_4");
 
-  it("exists, is hidden, is the fixed 800 NIS price, and comes to Ein Gedi", () => {
+  it("exists, is hidden, is the fixed 600 NIS price, and comes to Ein Gedi", () => {
     expect(tier).toBeTruthy();
     expect(tier!.hidden).toBe(true);
-    expect(tier!.priceValue).toBe(800);
+    expect(tier!.priceValue).toBe(600);
     expect(tier!.openAmount).toBeFalsy();
     expect(registrationConfig.residentialTierIds).toContain("EGN_2026_DayVisit_4");
   });
