@@ -36,6 +36,7 @@ const SupportVisitDec2026 = lazy(() => import("./pages/SupportVisitDec2026"));
 const SupportVisitDec2026EN = lazy(() => import("./pages/SupportVisitDec2026EN"));
 const RideOfferTelAviv = lazy(() => import("./pages/RideOfferTelAviv"));
 const RideOfferEinGedi = lazy(() => import("./pages/RideOfferEinGedi"));
+const FeedbackDec2026 = lazy(() => import("./pages/FeedbackDec2026"));
 const TablePay = lazy(() => import("./pages/TablePay"));
 const QrCheckin = lazy(() => import("./pages/QrCheckin"));
 const QrForward = lazy(() => import("./pages/QrForward"));
@@ -167,6 +168,9 @@ const AppRoutes = () => (
       <Route path="/en/support-visit-dec-2026" element={<SupportVisitDec2026EN />} />
       {/* Hidden ride-offer form for the Tel Aviv retreat (2-4.12.2026) - link shared only in the participants' WhatsApp group */}
       <Route path="/tremp-tlv-k7q3" element={<RideOfferTelAviv />} />
+      {/* Hidden feedback form for the December 2026 retreats (?r=tlv|egn&m=hall|zoom) - link sent only to participants */}
+      <Route path="/feedback-dec26-m4t7" element={<FeedbackDec2026 lang="he" />} />
+      <Route path="/en/feedback-dec26-m4t7" element={<FeedbackDec2026 lang="en" />} />
       {/* Hidden ride-offer form for the Ein Gedi retreat (6-12.12.2026) - link shared only with the participants */}
       <Route path="/tremp-egn-w6r9" element={<RideOfferEinGedi />} />
       {/* QR signs at the December retreats: donation per retreat + book table (hidden, noindex). Retire after 12.12. */}

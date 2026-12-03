@@ -103,6 +103,9 @@ export function getRoutes() {
   routes.push({ path: "/tremp-tlv-k7q3", lang: "he", alternates: { he: "/tremp-tlv-k7q3" }, priority: 0.1, changefreq: "yearly", kind: "page", noindex: true });
   // Same for the Ein Gedi retreat (6-12.12.2026). Retire after 12.12.
   routes.push({ path: "/tremp-egn-w6r9", lang: "he", alternates: { he: "/tremp-egn-w6r9" }, priority: 0.1, changefreq: "yearly", kind: "page", noindex: true });
+  // Hidden feedback form for the December 2026 retreats (Shahaf, 2026-12-04): noindex, out of the sitemap.
+  routes.push({ path: "/feedback-dec26-m4t7", lang: "he", alternates: { he: "/feedback-dec26-m4t7", en: "/en/feedback-dec26-m4t7" }, priority: 0.1, changefreq: "yearly", kind: "page", noindex: true });
+  routes.push({ path: "/en/feedback-dec26-m4t7", lang: "en", alternates: { he: "/feedback-dec26-m4t7", en: "/en/feedback-dec26-m4t7" }, priority: 0.1, changefreq: "yearly", kind: "page", noindex: true });
   // QR signs at the December retreats (Shahaf, 2026-11-24): donation per retreat + the book table.
   // Pre-rendered so the printed QR codes work; noindex, out of the sitemap. Retire after 12.12.2026.
   for (const slug of ["dana-antakarana", "dana-ein-gedi", "book-buddhism", "book-tantra-he", "book-tantra-en"]) {
