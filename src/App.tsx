@@ -40,6 +40,7 @@ const FeedbackDec2026 = lazy(() => import("./pages/FeedbackDec2026"));
 const TablePay = lazy(() => import("./pages/TablePay"));
 const QrCheckin = lazy(() => import("./pages/QrCheckin"));
 const QrForward = lazy(() => import("./pages/QrForward"));
+const PracticeJoinTelAviv = lazy(() => import("./pages/PracticeJoinTelAviv"));
 
 // Site pages (WordPress-replacement, /he + /en trees) - see content/README.md
 const SiteHome = lazy(() => import("./site/pages/SiteHome"));
@@ -189,6 +190,9 @@ const AppRoutes = () => (
       <Route path="/qr/checkin-ein-gedi" element={<QrCheckin slug="checkin-ein-gedi" />} />
       <Route path="/qr/register-ein-gedi" element={<QrForward slug="register-ein-gedi" />} />
       <Route path="/qr/whatsapp-antakarana" element={<QrForward slug="whatsapp-antakarana" />} />
+      {/* Hidden "join the ongoing practice group" form for the Tel Aviv retreat participants (4.12.2026) - link shared only with them */}
+      <Route path="/join-practice-tlv-m4w8" element={<PracticeJoinTelAviv lang="he" />} />
+      <Route path="/en/join-practice-tlv-m4w8" element={<PracticeJoinTelAviv lang="en" />} />
 
       {/* Terms pages (migrated from WordPress): linked from the registration forms.
           All of them are noindex - they are legal small print reached from a form,
