@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,7 +20,9 @@ const CourseRegister = () => {
   const { isEnrolled, isLoading: enrollmentLoading } = useCourseEnrollment(course?.id);
   const enrollMutation = useEnrollInCourse();
 
-  const [isLogin, setIsLogin] = useState(true);
+  const location = useLocation();
+  // Coming back from the reset page's "create an account" link opens the sign-up form.
+  const [isLogin, setIsLogin] = useState(!(location.state as { signup?: boolean } | null)?.signup);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [consent, setConsent] = useState(false);
@@ -197,6 +199,7 @@ const CourseRegister = () => {
                 <div className="text-right">
                   <Link
                     to="/reset-password"
+                    state={{ from: location.pathname }}
                     className="text-xs text-muted-foreground hover:text-foreground transition-colors"
                   >
                     Forgot your password?

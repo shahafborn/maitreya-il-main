@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,6 +11,15 @@ import maitreyaLogo from "@/assets/maitreya-logo.png";
 const ResetPassword = () => {
   useDocumentTitle("Reset Password | Maitreya Sangha Israel");
   const { resetPassword, isRecovery, clearRecovery } = useAuth();
+  // Where to send someone who has no account yet: back to the sign-in form they came from
+  // (a course page opens straight on "create an account"), else the home page.
+  const location = useLocation();
+  const signupPath = (location.state as { from?: string } | null)?.from || "/";
+  const signupLink = (label: string) => (
+    <Link to={signupPath} state={{ signup: true }} className="text-accent hover:underline">
+      {label}
+    </Link>
+  );
 
   const [mode, setMode] = useState<"request" | "reset" | "success">("request");
   const [email, setEmail] = useState("");
@@ -138,7 +147,12 @@ const ResetPassword = () => {
                   </Button>
                 </form>
 
-                <div className="mt-6 text-center">
+                <p dir="ltr" className="mt-6 text-sm text-muted-foreground text-center">
+                  Never created an account? There is no password to reset yet.{" "}
+                  {signupLink("Create an account")} instead.
+                </p>
+
+                <div className="mt-4 text-center">
                   <Link
                     to="/"
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -157,7 +171,7 @@ const ResetPassword = () => {
                 <p className="text-sm text-muted-foreground text-center mb-6">
                   We sent a password reset link to <span className="font-medium text-foreground">{email}</span>
                 </p>
-                <p className="text-xs text-muted-foreground text-center">
+                <p dir="ltr" className="text-xs text-muted-foreground text-center">
                   Didn't receive it? Check your spam folder or{" "}
                   <button
                     onClick={() => setEmailSent(false)}
@@ -165,6 +179,10 @@ const ResetPassword = () => {
                   >
                     try again
                   </button>
+                </p>
+                <p dir="ltr" className="mt-3 text-sm text-muted-foreground text-center">
+                  If you never created an account with this email, no email will come.{" "}
+                  {signupLink("Create an account")} instead.
                 </p>
               </>
             )}
