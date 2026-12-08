@@ -126,3 +126,15 @@ describe("Hebrew hidden upgrade tier (no lodging -> room for 4, Tue-Sat 8-12.12)
     expect(registrationConfig.residentialTierIds).toContain("EGN_2026_Upgrade_4N");
   });
 });
+
+describe("Hebrew hidden extension tier (one more night, Wed-Thu 9-10.12)", () => {
+  const tier = registrationConfig.tiers.find((t) => t.id === "EGN_2026_Extend_1N");
+
+  it("exists, is hidden, is the fixed 750 NIS price, and comes to Ein Gedi", () => {
+    expect(tier).toBeTruthy();
+    expect(tier!.hidden).toBe(true);
+    expect(tier!.priceValue).toBe(750);
+    expect(tier!.openAmount).toBeFalsy();
+    expect(registrationConfig.residentialTierIds).toContain("EGN_2026_Extend_1N");
+  });
+});
