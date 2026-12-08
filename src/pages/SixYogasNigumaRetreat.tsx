@@ -105,6 +105,9 @@ const PARTIAL2N_TIER: RoomType = "EGN_2026_Partial_2N";
 /** One night, room for 4, Fri-Sat 11-12.12, meals Fri lunch to Sat lunch, 750 NIS (Shahaf, 8.12, for Sharon Avital). Link only: `?ticket=<PARTIAL1N_KEY>`. */
 const PARTIAL1N_KEY = "lina-1-s7v4";
 const PARTIAL1N_TIER: RoomType = "EGN_2026_Partial_1N";
+/** Upgrade from no lodging to a room for 4, 4 nights Tue-Sat 8-12.12, full board, 1,350 NIS on top of the no-lodging ticket (Shahaf, 8.12, for Yair Hod Rand). Link only: `?ticket=<UPGRADE4N_KEY>`. */
+const UPGRADE4N_KEY = "lina-4-y8h3";
+const UPGRADE4N_TIER: RoomType = "EGN_2026_Upgrade_4N";
 
 /**
  * The machine-readable twin of the page: start and end from the arrival block
@@ -216,6 +219,8 @@ export const registrationConfig: RegistrationConfig = {
     { id: "EGN_2026_Partial_2N", title: "לינה בחדר ל-4, שני-רביעי 7-9.12", note: "2 לילות, ארוחות מלאות | עד 2 תשלומים", hidden: true, priceDisplay: "1,875", priceValue: 1875, currencySymbol: "₪" },
     // One night: room for 4, Friday-Saturday 11-12.12, Friday lunch to Saturday lunch. Link only.
     { id: "EGN_2026_Partial_1N", title: "לינה בחדר ל-4, שישי-שבת 11-12.12", note: "לילה אחד, מצהרי שישי עד צהרי שבת | עד 2 תשלומים", hidden: true, priceDisplay: "750", priceValue: 750, currencySymbol: "₪" },
+    // Upgrade: no lodging -> room for 4, Tuesday-Saturday 8-12.12, full board, on top of the no-lodging ticket. Link only.
+    { id: "EGN_2026_Upgrade_4N", title: "שדרוג ללינה בחדר ל-4, שלישי-שבת 8-12.12", note: "4 לילות, ארוחות מלאות, בנוסף לכרטיס ללא לינה | עד 2 תשלומים", hidden: true, priceDisplay: "1,350", priceValue: 1350, currencySymbol: "₪" },
     { id: "EGN_2026_Zoom", title: "השתתפות בזום, כל הריטריט", note: "כל המפגשים בשידור חי, כולל ההקלטות | עד 5 תשלומים", hidden: true, priceDisplay: "650", priceValue: 650, currencySymbol: "₪" },
     {
       id: "EGN_2026_Test",
@@ -240,7 +245,7 @@ export const registrationConfig: RegistrationConfig = {
   askGender: true,
   askFoodPref: true,
   // Everyone but the Zoom ticket comes to Ein Gedi: only they get the room, meal and ride questions.
-  residentialTierIds: ["EGN_2026_Quad", "EGN_2026_NoLodging", "EGN_2026_Team", "EGN_2026_Quad_Split", "EGN_2026_Quad_8", "EGN_2026_Quad_Training", "EGN_2026_DayVisit_4", "EGN_2026_Partial_2N", "EGN_2026_Partial_1N", "EGN_2026_Test"],
+  residentialTierIds: ["EGN_2026_Quad", "EGN_2026_NoLodging", "EGN_2026_Team", "EGN_2026_Quad_Split", "EGN_2026_Quad_8", "EGN_2026_Quad_Training", "EGN_2026_DayVisit_4", "EGN_2026_Partial_2N", "EGN_2026_Partial_1N", "EGN_2026_Upgrade_4N", "EGN_2026_Test"],
   askPrevExp: true,
   // Ein Gedi is a two-hour drive for most people: ask where they live and who
   // can offer a ride, and the organisers build the ride list from the sheet.
@@ -309,7 +314,7 @@ const registrationCopy = {
 };
 
 
-type RoomType = "EGN_2026_Quad" | "EGN_2026_NoLodging" | "EGN_2026_Team" | "EGN_2026_Quad_Split" | "EGN_2026_Quad_8" | "EGN_2026_Quad_Training" | "EGN_2026_Zoom" | "EGN_2026_DayVisit_4" | "EGN_2026_Partial_2N" | "EGN_2026_Partial_1N" | "EGN_2026_Test" | "";
+type RoomType = "EGN_2026_Quad" | "EGN_2026_NoLodging" | "EGN_2026_Team" | "EGN_2026_Quad_Split" | "EGN_2026_Quad_8" | "EGN_2026_Quad_Training" | "EGN_2026_Zoom" | "EGN_2026_DayVisit_4" | "EGN_2026_Partial_2N" | "EGN_2026_Partial_1N" | "EGN_2026_Upgrade_4N" | "EGN_2026_Test" | "";
 
 
 
@@ -523,7 +528,7 @@ const SixYogasNigumaRetreat = () => {
   const testMode = searchParams.get("test") === TEST_KEY;
   const ticketKey = searchParams.get("ticket");
   // A tier reached by private link: the test ticket, the team offer, or the split-payment balance.
-  const linkTier: RoomType = testMode ? TEST_TIER : ticketKey === TEAM_KEY ? TEAM_TIER : ticketKey === SPLIT_KEY ? SPLIT_TIER : ticketKey === QUAD8_KEY ? QUAD8_TIER : ticketKey === NOLODGING_KEY ? NOLODGING_TIER : ticketKey === ZOOM_KEY ? ZOOM_TIER : ticketKey === TRAINING_KEY ? TRAINING_TIER : ticketKey === DAYVISIT_KEY ? DAYVISIT_TIER : ticketKey === PARTIAL2N_KEY ? PARTIAL2N_TIER : ticketKey === PARTIAL1N_KEY ? PARTIAL1N_TIER : "";
+  const linkTier: RoomType = testMode ? TEST_TIER : ticketKey === TEAM_KEY ? TEAM_TIER : ticketKey === SPLIT_KEY ? SPLIT_TIER : ticketKey === QUAD8_KEY ? QUAD8_TIER : ticketKey === NOLODGING_KEY ? NOLODGING_TIER : ticketKey === ZOOM_KEY ? ZOOM_TIER : ticketKey === TRAINING_KEY ? TRAINING_TIER : ticketKey === DAYVISIT_KEY ? DAYVISIT_TIER : ticketKey === PARTIAL2N_KEY ? PARTIAL2N_TIER : ticketKey === PARTIAL1N_KEY ? PARTIAL1N_TIER : ticketKey === UPGRADE4N_KEY ? UPGRADE4N_TIER : "";
   const [modalOpen, setModalOpen] = useState(false);
   const [preselectedRoom, setPreselectedRoom] = useState<RoomType>("");
   /** The form opens on the call-back view when the corner card sends people there. */
