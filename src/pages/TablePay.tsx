@@ -117,7 +117,10 @@ export const TABLE_ITEMS: TableItem[] = [
     price: 55,
     kicker: { he: "שולחן המכירה", en: "Sales table" },
     title: { he: "מאלה", en: "Mala" },
-    lines: [{ he: "שרשרת מדיטציה מנפאל", en: "Meditation beads from Nepal" }],
+    lines: [
+      { he: "שרשרת מדיטציה מנפאל", en: "Meditation beads from Nepal" },
+      { he: "ריטריט שש היוגות של ניגומה · עין גדי", en: "The Six Yogas of Niguma retreat · Ein Gedi" },
+    ],
     words: {
       he: {
         perCopy: "ליחידה",
