@@ -74,6 +74,20 @@ describe("TablePay", () => {
     expect(body.quantity).toBeUndefined();
   });
 
+  it("teachers' dana page: posts the typed amount with its own code, in Hebrew", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ cardcom_url: "https://secure.cardcom.solutions/z" }), { status: 200 }),
+    );
+    page("dana-teachers", "he");
+    expect(screen.getByText("דאנה למורים")).toBeTruthy();
+    fireEvent.change(document.querySelector('input[name="amount"]')!, { target: { value: "300" } });
+    fill("Test Person", "t@example.com");
+    fireEvent.submit(document.querySelector("form")!);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    const body = JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string);
+    expect(body).toMatchObject({ field_event: "TABLE_DANA_TEACHERS", amount: 300, lang: "he", page_path: "/qr/dana-teachers" });
+  });
+
   it("donation page: refuses an empty amount without calling the flow", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch");
     page("dana-antakarana", "he");

@@ -179,6 +179,8 @@ const AppRoutes = () => (
       <Route path="/en/qr/dana-antakarana" element={<TablePay slug="dana-antakarana" lang="en" />} />
       <Route path="/qr/dana-ein-gedi" element={<TablePay slug="dana-ein-gedi" lang="he" />} />
       <Route path="/en/qr/dana-ein-gedi" element={<TablePay slug="dana-ein-gedi" lang="en" />} />
+      <Route path="/qr/dana-teachers" element={<TablePay slug="dana-teachers" lang="he" />} />
+      <Route path="/en/qr/dana-teachers" element={<TablePay slug="dana-teachers" lang="en" />} />
       <Route path="/qr/book-buddhism" element={<TablePay slug="book-buddhism" lang="he" />} />
       <Route path="/en/qr/book-buddhism" element={<TablePay slug="book-buddhism" lang="en" />} />
       <Route path="/qr/book-tantra-he" element={<TablePay slug="book-tantra-he" lang="he" />} />

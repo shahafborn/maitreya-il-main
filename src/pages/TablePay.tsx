@@ -70,6 +70,17 @@ export const TABLE_ITEMS: TableItem[] = [
       { he: "בית ספר שדה עין גדי · ⁦6-12.12⁩", en: "Ein Gedi Field School · December 6-12" },
     ],
   },
+  // 10.12.2026 (Shahaf): dana for the teachers at Ein Gedi - a gift for Lama Glenn and Chongwol-la.
+  {
+    slug: "dana-teachers",
+    code: "TABLE_DANA_TEACHERS",
+    kicker: DANA_KICKER,
+    title: { he: "דאנה למורים", en: "Dana for the teachers" },
+    lines: [
+      { he: "לאמה גלן מולין ודרופון צ׳ונגוואל-לה", en: "Lama Glenn Mullin and Drupon Chongwol-la" },
+      { he: "ריטריט שש היוגות של ניגומה · עין גדי", en: "The Six Yogas of Niguma retreat · Ein Gedi" },
+    ],
+  },
   {
     slug: "book-buddhism",
     code: "TABLE_BOOK_BUDDHA",

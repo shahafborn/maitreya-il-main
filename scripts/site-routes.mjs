@@ -108,7 +108,7 @@ export function getRoutes() {
   routes.push({ path: "/en/feedback-dec26-m4t7", lang: "en", alternates: { he: "/feedback-dec26-m4t7", en: "/en/feedback-dec26-m4t7" }, priority: 0.1, changefreq: "yearly", kind: "page", noindex: true });
   // QR signs at the December retreats (Shahaf, 2026-11-24): donation per retreat + the book table.
   // Pre-rendered so the printed QR codes work; noindex, out of the sitemap. Retire after 12.12.2026.
-  for (const slug of ["dana-antakarana", "dana-ein-gedi", "book-buddhism", "book-tantra-he", "book-tantra-en"]) {
+  for (const slug of ["dana-antakarana", "dana-ein-gedi", "dana-teachers", "book-buddhism", "book-tantra-he", "book-tantra-en"]) {
     const he = `/qr/${slug}`, en = `/en/qr/${slug}`;
     routes.push({ path: he, lang: "he", alternates: { he, en }, priority: 0.1, changefreq: "yearly", kind: "page", noindex: true });
     routes.push({ path: en, lang: "en", alternates: { he, en }, priority: 0.1, changefreq: "yearly", kind: "page", noindex: true });
