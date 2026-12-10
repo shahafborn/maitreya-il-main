@@ -42,6 +42,8 @@ export interface TableItem {
   title: Text;
   /** Lines under the title (retreat name, place and dates / author and edition). */
   lines: Text[];
+  /** Per-item wording that replaces the book defaults (e.g. the mala: "each", not "per copy"). */
+  words?: Partial<Record<Lang, Partial<Record<keyof (typeof COPY)["he"], string>>>>;
 }
 
 const DANA_KICKER: Text = { he: "דאנה · נדיבות", en: "Dana · Generosity" };
@@ -108,7 +110,33 @@ export const TABLE_ITEMS: TableItem[] = [
     title: { he: "Introduction to Tantra", en: "Introduction to Tantra" },
     lines: [{ he: "לאמה גלן מולין · הספר באנגלית", en: "Lama Glenn Mullin · English edition" }],
   },
+  // 10.12.2026 (Shahaf): mala from Nepal, 55 NIS each, on the table at Ein Gedi.
+  {
+    slug: "mala",
+    code: "TABLE_MALA",
+    price: 55,
+    kicker: { he: "שולחן המכירה", en: "Sales table" },
+    title: { he: "מאלה", en: "Mala" },
+    lines: [{ he: "שרשרת מדיטציה מנפאל", en: "Meditation beads from Nepal" }],
+    words: {
+      he: {
+        perCopy: "ליחידה",
+        copies: "כמה מאלות?",
+        thanksBookBody: "אפשר לקחת את המאלה מהשולחן. הראו את המסך הזה לצוות בשולחן.",
+        seoBook: "שולחן המכירה",
+      },
+      en: {
+        perCopy: "each",
+        copies: "How many?",
+        thanksBookBody: "Please take your mala from the table. Show this screen to the team at the table.",
+        seoBook: "Sales table",
+      },
+    },
+  },
 ];
+
+// The page's wording for one item: the shared COPY, with the item's own words on top.
+const copyFor = (item: TableItem, lang: Lang) => ({ ...COPY[lang], ...(item.words?.[lang] ?? {}) });
 
 export const tablePayPath = (slug: string, lang: Lang) => `${lang === "en" ? "/en" : ""}/qr/${slug}`;
 
@@ -207,14 +235,14 @@ const Header = ({ item, lang }: { item: TableItem; lang: Lang }) => (
     ))}
     {item.price && (
       <p className="font-body text-2xl font-bold mt-3 text-primary">
-        <span dir="ltr">{item.price} ₪</span> <span className="text-base font-normal opacity-70">{COPY[lang].perCopy}</span>
+        <span dir="ltr">{item.price} ₪</span> <span className="text-base font-normal opacity-70">{copyFor(item, lang).perCopy}</span>
       </p>
     )}
   </header>
 );
 
 const TablePayForm = ({ item, lang }: { item: TableItem; lang: Lang }) => {
-  const c = COPY[lang];
+  const c = copyFor(item, lang);
   const isBook = Boolean(item.price);
   const test = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("test") === TEST_KEY;
   const [copies, setCopies] = useState(1);
@@ -416,7 +444,7 @@ const TablePayForm = ({ item, lang }: { item: TableItem; lang: Lang }) => {
 
 const TablePay = ({ slug, lang }: { slug: string; lang: Lang }) => {
   const item = TABLE_ITEMS.find((i) => i.slug === slug) as TableItem;
-  const c = COPY[lang];
+  const c = copyFor(item, lang);
   const name = lang === "he" ? "מאיטרייה סנגהה ישראל" : "Maitreya Sangha Israel";
   return (
     <SiteLayout

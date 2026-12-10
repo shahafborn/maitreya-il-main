@@ -88,6 +88,22 @@ describe("TablePay", () => {
     expect(body).toMatchObject({ field_event: "TABLE_DANA_TEACHERS", amount: 300, lang: "he", page_path: "/qr/dana-teachers" });
   });
 
+  it("mala page: its own wording, posts copies with its own code", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ cardcom_url: "https://secure.cardcom.solutions/m" }), { status: 200 }),
+    );
+    page("mala", "he");
+    expect(screen.getByText("שרשרת מדיטציה מנפאל")).toBeTruthy();
+    expect(screen.getByText("ליחידה")).toBeTruthy();
+    expect(screen.getByText("כמה מאלות?")).toBeTruthy();
+    expect(screen.queryByText("לעותק")).toBeNull();
+    fill("Test Person", "t@example.com");
+    fireEvent.submit(document.querySelector("form")!);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    const body = JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string);
+    expect(body).toMatchObject({ field_event: "TABLE_MALA", quantity: 1, lang: "he", page_path: "/qr/mala" });
+  });
+
   it("donation page: refuses an empty amount without calling the flow", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch");
     page("dana-antakarana", "he");
