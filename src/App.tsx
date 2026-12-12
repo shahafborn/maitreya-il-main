@@ -197,6 +197,8 @@ const AppRoutes = () => (
       {/* Hidden "join the ongoing practice group" form for the Tel Aviv retreat participants (4.12.2026) - link shared only with them */}
       <Route path="/join-practice-tlv-m4w8" element={<PracticeJoinTelAviv lang="he" />} />
       <Route path="/en/join-practice-tlv-m4w8" element={<PracticeJoinTelAviv lang="en" />} />
+      <Route path="/join-practice-egn-r6k2" element={<PracticeJoinTelAviv lang="he" retreat="egn" />} />
+      <Route path="/en/join-practice-egn-r6k2" element={<PracticeJoinTelAviv lang="en" retreat="egn" />} />
 
       {/* Terms pages (migrated from WordPress): linked from the registration forms.
           All of them are noindex - they are legal small print reached from a form,

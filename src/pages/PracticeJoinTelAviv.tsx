@@ -19,6 +19,11 @@
  * Shahaf or Reut then add the person to the Maitreya Sangha Israel WhatsApp
  * community by hand.
  *
+ * Ein Gedi (Shahaf, 2026-12-12): the same page for the Six Yogas of Niguma retreat in
+ * Ein Gedi (6-12.12.2026), at PRACTICE_JOIN_EGN_PATH, via `retreat="egn"`. Only the
+ * in-person option, the meta description and the `source` code ("egn-retreat-2026-12|...")
+ * differ; the QR sign on the last day points here.
+ *
  * Retire when no longer needed: remove the routes here, in App.tsx and in
  * scripts/site-routes.mjs.
  */
@@ -27,9 +32,23 @@ import { CheckCircle2, Loader2, Send, XCircle } from "lucide-react";
 import { SiteLayout } from "@/site/SiteLayout";
 
 export const PRACTICE_JOIN_TLV_PATH = "/join-practice-tlv-m4w8";
+export const PRACTICE_JOIN_EGN_PATH = "/join-practice-egn-r6k2";
 const WEBHOOK_URL = "https://tknstk.app.n8n.cloud/webhook/Practice_Join";
 
 type Lang = "he" | "en";
+type Retreat = "tlv" | "egn";
+
+// What changes for the Ein Gedi retreat (everything else is the shared text below).
+const EGN = {
+  he: {
+    metaDesc: "למשתתפי הריטריט בעין גדי: הצטרפות לקבוצת התרגול השוטפת של מאיטרייה סנגהה ישראל.",
+    hall: "הייתי במקום, בעין גדי",
+  },
+  en: {
+    metaDesc: "For the Ein Gedi retreat participants: join the ongoing practice group of Maitreya Sangha Israel.",
+    hall: "In person, in Ein Gedi",
+  },
+} as const;
 type Status = "idle" | "loading" | "success" | "error";
 
 const T = {
@@ -108,8 +127,9 @@ const initialMode = () => {
   return m === "hall" || m === "zoom" ? m : "";
 };
 
-const JoinForm = ({ lang }: { lang: Lang }) => {
+const JoinForm = ({ lang, retreat }: { lang: Lang; retreat: Retreat }) => {
   const t = T[lang];
+  const modes = retreat === "egn" ? t.modes.map(([v, l]) => [v, v === "hall" ? EGN[lang].hall : l] as const) : t.modes;
   const [status, setStatus] = useState<Status>("idle");
   const [mode, setMode] = useState<string>(initialMode);
   const [consent, setConsent] = useState(false);
@@ -140,7 +160,7 @@ const JoinForm = ({ lang }: { lang: Lang }) => {
           experience: s("experience"),
           message: s("message"),
           consent: true,
-          source: `tlv-retreat-2026-12|${mode}|${lang}`,
+          source: `${retreat}-retreat-2026-12|${mode}|${lang}`,
           page: window.location.href,
         }),
       });
@@ -185,7 +205,7 @@ const JoinForm = ({ lang }: { lang: Lang }) => {
       <fieldset className="mt-5">
         <legend className="mb-2 font-body text-sm font-medium">{t.mode}</legend>
         <div className="flex flex-wrap gap-3">
-          {t.modes.map(([value, label]) => (
+          {modes.map(([value, label]) => (
             <label key={value} className={chip}>
               <input type="radio" name="mode" value={value} required checked={mode === value} onChange={() => setMode(value)} className="accent-[#7a2e2e]" />
               {label}
@@ -253,14 +273,15 @@ const JoinForm = ({ lang }: { lang: Lang }) => {
   );
 };
 
-const PracticeJoinTelAviv = ({ lang = "he" }: { lang?: Lang }) => {
+const PracticeJoinTelAviv = ({ lang = "he", retreat = "tlv" }: { lang?: Lang; retreat?: Retreat }) => {
   const t = T[lang];
+  const base = retreat === "egn" ? PRACTICE_JOIN_EGN_PATH : PRACTICE_JOIN_TLV_PATH;
   return (
     <SiteLayout
       lang={lang}
       title={t.metaTitle}
-      description={t.metaDesc}
-      path={lang === "he" ? PRACTICE_JOIN_TLV_PATH : `/en${PRACTICE_JOIN_TLV_PATH}`}
+      description={retreat === "egn" ? EGN[lang].metaDesc : t.metaDesc}
+      path={lang === "he" ? base : `/en${base}`}
       noindex
     >
       <article className="container max-w-3xl py-16">
@@ -271,7 +292,7 @@ const PracticeJoinTelAviv = ({ lang = "he" }: { lang?: Lang }) => {
           </p>
         ))}
         <div className="mt-8">
-          <JoinForm lang={lang} />
+          <JoinForm lang={lang} retreat={retreat} />
         </div>
       </article>
     </SiteLayout>

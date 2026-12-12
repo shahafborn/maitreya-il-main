@@ -119,6 +119,8 @@ export function getRoutes() {
   }
   routes.push({ path: "/join-practice-tlv-m4w8", lang: "he", alternates: { he: "/join-practice-tlv-m4w8", en: "/en/join-practice-tlv-m4w8" }, priority: 0.1, changefreq: "yearly", kind: "page", noindex: true });
   routes.push({ path: "/en/join-practice-tlv-m4w8", lang: "en", alternates: { he: "/join-practice-tlv-m4w8", en: "/en/join-practice-tlv-m4w8" }, priority: 0.1, changefreq: "yearly", kind: "page", noindex: true });
+  routes.push({ path: "/join-practice-egn-r6k2", lang: "he", alternates: { he: "/join-practice-egn-r6k2", en: "/en/join-practice-egn-r6k2" }, priority: 0.1, changefreq: "yearly", kind: "page", noindex: true });
+  routes.push({ path: "/en/join-practice-egn-r6k2", lang: "en", alternates: { he: "/join-practice-egn-r6k2", en: "/en/join-practice-egn-r6k2" }, priority: 0.1, changefreq: "yearly", kind: "page", noindex: true });
   routes.push({ path: "/en/support-visit-dec-2026", lang: "en", alternates: { he: "/support-visit-dec-2026", en: "/en/support-visit-dec-2026" }, priority: 0.7, changefreq: "monthly", kind: "page" });
   const retreat = (he, en, priority = 0.8) => {
     routes.push({ path: he, lang: "he", alternates: { he, ...(en ? { en } : {}) }, priority, changefreq: "monthly", kind: "event" });
