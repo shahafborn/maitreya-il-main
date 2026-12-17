@@ -140,7 +140,7 @@ const SCHEDULE: DayRow[] = [
   {
     day: "ראשון",
     morning: [
-      { time: "07-08", title: "טומו אמיתאיוס", titleEn: "Amitayus Tummo", categories: ["healing", "tummo"] },
+      { time: "07-08", title: "טומו אמיתאיוס", titleEn: "Amitayus Tummo", categories: ["healing", "tummo"], beginner: true },
     ],
     afternoon: [],
     evening: [{ time: "20-21", title: "צ׳נרזיג", titleEn: "Chenrezig", categories: ["basic"], beginner: true }],
@@ -148,7 +148,7 @@ const SCHEDULE: DayRow[] = [
   {
     day: "שני",
     morning: [
-      { time: "07-08", title: "טומו ניגומה", titleEn: "Niguma Tummo", categories: ["tummo", "tantra"] },
+      { time: "07-08", title: "טומו ניגומה", titleEn: "Niguma Tummo", categories: ["tummo", "tantra"], beginner: true },
     ],
     afternoon: [
       {
@@ -158,6 +158,7 @@ const SCHEDULE: DayRow[] = [
         subtitle: "סדהנה",
         subtitleEn: "Sadhana",
         categories: ["healing"],
+        beginner: true,
       },
     ],
     evening: [],
@@ -183,14 +184,14 @@ const SCHEDULE: DayRow[] = [
     morning: [],
     afternoon: [],
     evening: [
-      { time: "20-21", title: "טומו אמיתאיוס", titleEn: "Amitayus Tummo", categories: ["healing", "tummo"] },
+      { time: "20-21", title: "טומו אמיתאיוס", titleEn: "Amitayus Tummo", categories: ["healing", "tummo"], beginner: true },
     ],
   },
   {
     day: "חמישי",
     morning: [],
     afternoon: [
-      { time: "16-17", title: "טומו ניגומה", titleEn: "Niguma Tummo", categories: ["tummo", "tantra"] },
+      { time: "16-17", title: "טומו ניגומה", titleEn: "Niguma Tummo", categories: ["tummo", "tantra"], beginner: true },
     ],
     evening: [{ time: "20-21", title: "וג׳ראיוגיני", titleEn: "Vajrayogini", categories: ["tantra"] }],
   },
