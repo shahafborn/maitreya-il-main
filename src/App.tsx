@@ -163,6 +163,8 @@ const AppRoutes = () => (
           /weekly-practice = the open website's page, no links, with the join form */}
       <Route path="/practices" element={<WeeklyPractices variant="sangha" />} />
       <Route path="/weekly-practice" element={<WeeklyPractices variant="public" />} />
+      <Route path="/en/practices" element={<WeeklyPractices variant="sangha" lang="en" />} />
+      <Route path="/en/weekly-practice" element={<WeeklyPractices variant="public" lang="en" />} />
 
       {/* Support the December 2026 visit: volunteering + dana for the visit itself. */}
       <Route path="/support-visit-dec-2026" element={<SupportVisitDec2026 />} />

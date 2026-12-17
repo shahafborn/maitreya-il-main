@@ -34,7 +34,7 @@ const PHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWe
 const CASES = [
   { name: "abroad, English phone, home", tz: "Europe/London", locale: "en-GB", path: "/", expect: "/en" },
   { name: "abroad, English phone, Six Yogas + ad link", tz: "America/New_York", locale: "en-US", path: "/events/six-yogas-niguma-retreat?utm_source=fb&fbclid=1", expect: "/events/en/six-yogas-niguma-retreat?utm_source=fb&fbclid=1" },
-  { name: "abroad, Hebrew-only page", tz: "Europe/Berlin", locale: "de-DE", path: "/weekly-practice", expect: "/weekly-practice" },
+  { name: "abroad, Hebrew-only page", tz: "Europe/Berlin", locale: "de-DE", path: "/gallery", expect: "/gallery" },
   { name: "abroad, test link", tz: "Europe/London", locale: "en-GB", path: "/events/six-yogas-niguma-retreat?test=abc", expect: "/events/six-yogas-niguma-retreat?test=abc" },
   { name: "Israel, English phone", tz: "Asia/Jerusalem", locale: "en-US", path: "/", expect: "/" },
   { name: "Israeli abroad, Hebrew phone", tz: "Europe/Prague", locale: "he-IL", path: "/about", expect: "/about" },

@@ -34,7 +34,7 @@ export function sitePath(lang: SiteLang, sub: string = ""): string {
 }
 
 /** Sub-paths that exist in BOTH languages (gallery and the articles themselves are Hebrew-only today). */
-export const BILINGUAL_PAGES = ["", "/about", "/events", "/articles", "/dana", "/contact"];
+export const BILINGUAL_PAGES = ["", "/about", "/events", "/articles", "/dana", "/contact", "/weekly-practice"];
 
 /** The same page in the other language, or null when it has no twin there. */
 export function twinPath(lang: SiteLang, sub: string): string | null {

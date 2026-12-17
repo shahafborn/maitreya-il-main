@@ -233,7 +233,7 @@ export const SiteHome = ({ lang }: { lang: SiteLang }) => {
           <h2 className="font-heading text-3xl font-bold text-primary mb-4">{meta.practices_title}</h2>
           <p className="font-body text-lg leading-relaxed mb-6">{meta.practices_text}</p>
           <Link
-            to="/weekly-practice"
+            to={sitePath(lang, "/weekly-practice")}
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-body font-semibold rounded-full px-8 py-3 hover:bg-deep-blue-light transition-colors"
           >
             {meta.practices_cta_label}

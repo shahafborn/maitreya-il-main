@@ -92,8 +92,11 @@ export function getRoutes() {
   // App pages outside the content layer (React components with their own SEO hooks)
   // /practices = the members' schedule with Zoom links: pre-rendered but noindex and unlisted.
   // /weekly-practice = the public schedule (no links, join form): indexed, in the sitemap.
-  routes.push({ path: "/practices", lang: "he", alternates: { he: "/practices" }, priority: 0.9, changefreq: "weekly", kind: "app", noindex: true });
-  routes.push({ path: "/weekly-practice", lang: "he", alternates: { he: "/weekly-practice" }, priority: 0.9, changefreq: "weekly", kind: "page" });
+  // English twins of both since 2026-12-17.
+  routes.push({ path: "/practices", lang: "he", alternates: { he: "/practices", en: "/en/practices" }, priority: 0.9, changefreq: "weekly", kind: "app", noindex: true });
+  routes.push({ path: "/en/practices", lang: "en", alternates: { he: "/practices", en: "/en/practices" }, priority: 0.5, changefreq: "weekly", kind: "app", noindex: true });
+  routes.push({ path: "/weekly-practice", lang: "he", alternates: { he: "/weekly-practice", en: "/en/weekly-practice" }, priority: 0.9, changefreq: "weekly", kind: "page" });
+  routes.push({ path: "/en/weekly-practice", lang: "en", alternates: { he: "/weekly-practice", en: "/en/weekly-practice" }, priority: 0.8, changefreq: "weekly", kind: "page" });
   // Support page for the December 2026 visit: volunteering form + dana. Hebrew only
   // (Shahaf, 2026-09-16), and tied to this visit rather than standing, so it retires with it.
   // English twin since 2026-09-21: donations only (USD), linked from the English newsletter.

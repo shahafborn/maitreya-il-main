@@ -23,7 +23,7 @@ export const SiteFooter = ({ lang }: { lang: SiteLang }) => {
       ]
     : [
         { label: "Events", to: sitePath("en", "/events") },
-        { label: "Weekly Practice", to: "/weekly-practice" },
+        { label: "Weekly Practice", to: sitePath("en", "/weekly-practice") },
         { label: "Articles", to: sitePath("en", "/articles") },
         { label: "About", to: sitePath("en", "/about") },
         { label: "Dana", to: sitePath("en", "/dana") },

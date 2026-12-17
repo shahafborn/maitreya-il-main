@@ -20,9 +20,11 @@ describe("twin map from the page inventory", () => {
     expect(twins["/events/six-yogas-niguma-retreat"]).toBe("/events/en/six-yogas-niguma-retreat");
     expect(twins["/events/en/healing-kundalini-retreat"]).toBe("/events/healing-kundalini-retreat");
     expect(twins["/support-visit-dec-2026"]).toBe("/en/support-visit-dec-2026");
+    expect(twins["/weekly-practice"]).toBe("/en/weekly-practice");
+    expect(twins["/practices"]).toBe("/en/practices");
   });
   it("leaves Hebrew-only pages out", () => {
-    for (const p of ["/weekly-practice", "/gallery", "/events/heart-sutra", "/practices", "/events/death-dying-enlightenment"]) {
+    for (const p of ["/gallery", "/events/heart-sutra", "/events/death-dying-enlightenment"]) {
       expect(twins[p], p).toBeUndefined();
     }
   });
@@ -71,7 +73,7 @@ describe("who stays on Hebrew", () => {
     expect(englishTarget({ ...abroad, path: "/", webdriver: true })).toBeNull();
   });
   it("pages with no English twin", () => {
-    expect(englishTarget({ ...abroad, path: "/weekly-practice" })).toBeNull();
+    expect(englishTarget({ ...abroad, path: "/gallery" })).toBeNull();
     expect(englishTarget({ ...abroad, path: "/events/heart-sutra" })).toBeNull();
     expect(englishTarget({ ...abroad, path: "/courses/abc" })).toBeNull();
   });

@@ -1,6 +1,6 @@
 /**
- * Weekly Practices Schedule (Hebrew / RTL)
- * ========================================
+ * Weekly Practices Schedule (Hebrew / RTL, English twin under /en since 2026-12-17)
+ * ================================================================================
  *
  * Public page presenting Maitreya Sangha Israel's recurring weekly Zoom
  * practice schedule. Adapted from the 1080x1080 "Practice Schedule HE"
@@ -54,13 +54,56 @@ type CategoryKey = "basic" | "healing" | "tantra" | "tummo";
 
 const CATEGORY: Record<
   CategoryKey,
-  { label: string; bar: string; bg: string; legendText: string }
+  { label: string; labelEn: string; bar: string; bg: string; legendText: string }
 > = {
-  basic: { label: "בסיסי", bar: "#C15C86", bg: "#F8EAF1", legendText: "#9A3E68" },
-  healing: { label: "ריפוי", bar: "#4D8A6A", bg: "#E8F0EC", legendText: "#36614A" },
-  tantra: { label: "יוגה טנטרה עליונה", bar: "#B8860B", bg: "#F7EEDA", legendText: "#8C6410" },
-  tummo: { label: "טומו", bar: "#C06A30", bg: "#F6E9DD", legendText: "#964E20" },
+  basic: { label: "בסיסי", labelEn: "Foundational", bar: "#C15C86", bg: "#F8EAF1", legendText: "#9A3E68" },
+  healing: { label: "ריפוי", labelEn: "Healing", bar: "#4D8A6A", bg: "#E8F0EC", legendText: "#36614A" },
+  tantra: { label: "יוגה טנטרה עליונה", labelEn: "Highest Yoga Tantra", bar: "#B8860B", bg: "#F7EEDA", legendText: "#8C6410" },
+  tummo: { label: "טומו", labelEn: "Tummo", bar: "#C06A30", bg: "#F6E9DD", legendText: "#964E20" },
 };
+
+/* ── Language (Hebrew page + English twin since 2026-12-17) ── */
+export type PracticesLang = "he" | "en";
+
+/** Day keys stay Hebrew (overrides use them); this gives the English label. */
+const DAY_EN: Record<string, string> = {
+  "ראשון": "Sunday",
+  "שני": "Monday",
+  "שלישי": "Tuesday",
+  "רביעי": "Wednesday",
+  "חמישי": "Thursday",
+  "שישי": "Friday",
+  "שבת": "Saturday",
+};
+
+const T = {
+  he: {
+    healing: "ריפוי",
+    beginners: "מתחילים",
+    beginnersLegend: "מומלץ למתחילים",
+    h1: "תרגולים שבועיים",
+    sub1: "לוח תרגולים קבועים בזום",
+    sub2: "החל מינואר 2027",
+    clickHint: "להצטרפות למפגש בזום, לחצו על התרגול הרצוי",
+    courseTitle: "לפרטי הקורס",
+    zoomTitle: "הצטרפו למפגש בזום",
+    homeAria: "לדף הבית",
+    footer: "מאיטרייה סנגהה ישראל · maitreya.org.il",
+  },
+  en: {
+    healing: "Healing",
+    beginners: "Beginners",
+    beginnersLegend: "Recommended for beginners",
+    h1: "Weekly Practices",
+    sub1: "Regular practices on Zoom · Israel time",
+    sub2: "From January 2027",
+    clickHint: "To join a session on Zoom, click the practice you want",
+    courseTitle: "Course details",
+    zoomTitle: "Join the session on Zoom",
+    homeAria: "Home",
+    footer: "Maitreya Sangha Israel · maitreya.org.il",
+  },
+} as const;
 
 const HEALING_PILL = { bg: "#E1EEE7", text: "#36614A" };
 
@@ -68,7 +111,10 @@ const HEALING_PILL = { bg: "#E1EEE7", text: "#36614A" };
 interface Session {
   time: string;
   title: string;
+  /** English title for the /en page; falls back to `title` (old overrides have none). */
+  titleEn?: string;
   subtitle?: string;
+  subtitleEn?: string;
   altPrefix?: string;
   altTitle?: string;
   categories: CategoryKey[];
@@ -78,41 +124,89 @@ interface Session {
 }
 
 const PERIODS = [
-  { key: "morning", label: "בוקר", range: "07-11" },
-  { key: "afternoon", label: "אחר הצהריים", range: "16-18" },
-  { key: "evening", label: "ערב", range: "20-21" },
+  { key: "morning", label: "בוקר", labelEn: "Morning", range: "07-11" },
+  { key: "afternoon", label: "אחר הצהריים", labelEn: "Afternoon", range: "16-19" },
+  { key: "evening", label: "ערב", labelEn: "Evening", range: "20-21" },
 ] as const;
 
 type PeriodKey = (typeof PERIODS)[number]["key"];
 type DayRow = { day: string } & Record<PeriodKey, Session[]>;
 
 const SCHEDULE: DayRow[] = [
-  // From October 2026 until the teachers' December visit (Shahaf, WhatsApp to the
-  // Sangha group 2026-10-05): the community's own practices are only three Tummo
-  // sessions, next to the teachers' courses and the Yamantaka retreat (which have
-  // their own pages). A new schedule after the visit. The full schedule that ran
-  // until September is in git history (commit before this one) - Green Tara, White
-  // Tara, Yamantaka, Amitayus, Vajrayogini, Tummo foundations.
+  // The schedule after the December 2026 visit, from the planning sheet
+  // "טיוטה לוח תרגולים שבועי - ינואר 2027" (Sangha Drive, Shahaf, 2026-12-17).
+  // Facilitators live in the sheet, not on the page. The Oct-Nov schedule (three
+  // Tummo sessions only) and the one before it are in git history.
   {
     day: "ראשון",
-    // Tummo (Naropa), facilitated by Shahaf.
-    morning: [{ time: "07-08", title: "טומו (נארופה)", categories: ["tummo", "tantra"] }],
+    morning: [
+      { time: "07-08", title: "טומו אמיתאיוס", titleEn: "Amitayus Tummo", categories: ["healing", "tummo"] },
+    ],
     afternoon: [],
+    evening: [{ time: "20-21", title: "צ׳נרזיג", titleEn: "Chenrezig", categories: ["basic"], beginner: true }],
+  },
+  {
+    day: "שני",
+    morning: [
+      { time: "07-08", title: "טומו ניגומה", titleEn: "Niguma Tummo", categories: ["tummo", "tantra"] },
+    ],
+    afternoon: [
+      {
+        time: "18-19",
+        title: "אמיתאיוס",
+        titleEn: "Amitayus",
+        subtitle: "סדהנה",
+        subtitleEn: "Sadhana",
+        categories: ["healing"],
+      },
+    ],
     evening: [],
   },
-  { day: "שני", morning: [], afternoon: [], evening: [] },
-  { day: "שלישי", morning: [], afternoon: [], evening: [] },
-  { day: "רביעי", morning: [], afternoon: [], evening: [] },
+  {
+    day: "שלישי",
+    morning: [{ time: "07-08", title: "יאמנטקה", titleEn: "Yamantaka", categories: ["tantra"] }],
+    afternoon: [
+      {
+        time: "17-18",
+        title: "טארה הלבנה",
+        titleEn: "White Tara",
+        subtitle: "פעם בחודש: טארה הירוקה",
+        subtitleEn: "Once a month: Green Tara",
+        categories: ["healing"],
+        beginner: true,
+      },
+    ],
+    evening: [],
+  },
+  {
+    day: "רביעי",
+    morning: [],
+    afternoon: [],
+    evening: [
+      { time: "20-21", title: "טומו אמיתאיוס", titleEn: "Amitayus Tummo", categories: ["healing", "tummo"] },
+    ],
+  },
   {
     day: "חמישי",
     morning: [],
-    afternoon: [{ time: "17-18", title: "טומו (נארופה)", categories: ["tummo", "tantra"] }],
-    evening: [],
+    afternoon: [
+      { time: "16-17", title: "טומו ניגומה", titleEn: "Niguma Tummo", categories: ["tummo", "tantra"] },
+    ],
+    evening: [{ time: "20-21", title: "וג׳ראיוגיני", titleEn: "Vajrayogini", categories: ["tantra"] }],
   },
   {
     day: "שבת",
     morning: [
-      { time: "10-12", title: "טומו עם צ׳ונגוואל-לה", categories: ["tummo"], beginner: true },
+      { time: "08-09", title: "יסודות הטומו", titleEn: "Tummo Foundations", categories: ["tummo"], beginner: true },
+      {
+        time: "09-11",
+        title: "טומו עם צ׳ונגוואל-לה",
+        titleEn: "Tummo with Chongwol-la",
+        subtitle: "השעה משתנה לפי אזור הזמן שבו צ׳ונגוואל-לה נמצא",
+        subtitleEn: "The time moves with the time zone Chongwol-la is in",
+        categories: ["tummo"],
+        beginner: true,
+      },
     ],
     afternoon: [],
     evening: [],
@@ -146,6 +240,8 @@ interface WeekOverride {
   to: string;
   /** Optional highlighted banner shown while the override is active (no "שימו לב:" opener). */
   note?: string;
+  /** The same banner for the English page (/en/...); without it the English page shows no banner. */
+  noteEn?: string;
   /** Per-day period cells that replace the standing schedule for the window. */
   days: Partial<Record<string, Partial<Record<PeriodKey, Session[]>>>>;
 }
@@ -589,7 +685,7 @@ function localISODate(d: Date): string {
 // A day with no session at all is left out of the timetable (Oct 2026: Mon-Wed are empty).
 const hasSessions = (row: DayRow) => PERIODS.some((p) => row[p.key].length > 0);
 
-function effectiveSchedule(today: Date): { schedule: DayRow[]; notes: string[] } {
+function effectiveSchedule(today: Date, lang: PracticesLang = "he"): { schedule: DayRow[]; notes: string[] } {
   const iso = localISODate(today);
   const active = WEEK_OVERRIDES.filter((o) => iso >= o.from && iso <= o.to);
   if (active.length === 0) return { schedule: SCHEDULE, notes: [] };
@@ -601,7 +697,7 @@ function effectiveSchedule(today: Date): { schedule: DayRow[]; notes: string[] }
     }
     return merged;
   });
-  const notes = active.map((o) => o.note).filter((n): n is string => Boolean(n));
+  const notes = active.map((o) => (lang === "en" ? o.noteEn : o.note)).filter((n): n is string => Boolean(n));
   return { schedule, notes };
 }
 
@@ -617,10 +713,14 @@ function Pill({ bg, color, children }: { bg: string; color: string; children: Re
   );
 }
 
-function SessionCard({ s, linked }: { s: Session; linked: boolean }) {
+function SessionCard({ s, linked, lang }: { s: Session; linked: boolean; lang: PracticesLang }) {
+  const t = T[lang];
+  const en = lang === "en";
   const split = s.categories.length > 1;
   const bg = split ? COLORS.splitBg : CATEGORY[s.categories[0]].bg;
   const showHealingPill = s.categories.includes("healing");
+  const title = en ? s.titleEn ?? s.title : s.title;
+  const subtitle = en ? s.subtitleEn ?? s.subtitle : s.subtitle;
   const inner = (
     <>
       {/* Category color bar (split into stacked halves when two categories) */}
@@ -635,26 +735,29 @@ function SessionCard({ s, linked }: { s: Session; linked: boolean }) {
           <div className="flex flex-wrap gap-1.5">
             {showHealingPill && (
               <Pill bg={HEALING_PILL.bg} color={HEALING_PILL.text}>
-                ריפוי
+                {t.healing}
               </Pill>
             )}
             {s.beginner && (
               <Pill bg={COLORS.beginnerBg} color={COLORS.beginnerText}>
-                מתחילים
+                {t.beginners}
               </Pill>
             )}
           </div>
         )}
 
-        <div className="text-sm font-bold" style={{ color: COLORS.time, direction: "ltr", textAlign: "right" }}>
+        <div
+          className="text-sm font-bold"
+          style={{ color: COLORS.time, direction: "ltr", textAlign: en ? "left" : "right" }}
+        >
           {s.time}
         </div>
         <div className="text-lg font-semibold leading-tight" style={{ color: COLORS.title }}>
-          {s.title}
+          {title}
         </div>
-        {s.subtitle && (
+        {subtitle && (
           <div className="text-sm" style={{ color: COLORS.subtitle }}>
-            {s.subtitle}
+            {subtitle}
           </div>
         )}
         {s.altPrefix && (
@@ -684,7 +787,7 @@ function SessionCard({ s, linked }: { s: Session; linked: boolean }) {
       href={s.url ?? ZOOM_URL}
       target="_blank"
       rel="noopener noreferrer"
-      title={s.url && !s.url.includes("zoom.us") ? "לפרטי הקורס" : "הצטרפו למפגש בזום"}
+      title={s.url && !s.url.includes("zoom.us") ? t.courseTitle : t.zoomTitle}
       className="relative flex items-stretch overflow-hidden rounded-xl transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
       style={{ background: bg }}
     >
@@ -693,12 +796,12 @@ function SessionCard({ s, linked }: { s: Session; linked: boolean }) {
   );
 }
 
-function PeriodCell({ sessions, linked }: { sessions: Session[]; linked: boolean }) {
+function PeriodCell({ sessions, linked, lang }: { sessions: Session[]; linked: boolean; lang: PracticesLang }) {
   if (sessions.length === 0) return <div />;
   return (
     <div className="flex flex-col gap-2">
       {sessions.map((s, i) => (
-        <SessionCard key={i} s={s} linked={linked} />
+        <SessionCard key={i} s={s} linked={linked} lang={lang} />
       ))}
     </div>
   );
@@ -710,21 +813,40 @@ const GRID_COLS = "110px 1fr 1fr 1fr";
 export type PracticesVariant = "sangha" | "public";
 
 const PUBLIC_SEO = {
-  title: "תרגולים שבועיים בזום - מאיטרייה סנגהה ישראל",
-  description:
-    "לוח מפגשי התרגול השבועיים בזום של מאיטרייה סנגהה ישראל - תרגולי הקהילה ומפגשי לימוד עם המורים. פתוח למצטרפים חדשים - השאירו פרטים ונחזור אליכם.",
-};
+  he: {
+    title: "תרגולים שבועיים בזום - מאיטרייה סנגהה ישראל",
+    description:
+      "לוח מפגשי התרגול השבועיים בזום של מאיטרייה סנגהה ישראל - תרגולי הקהילה ומפגשי לימוד עם המורים. פתוח למצטרפים חדשים - השאירו פרטים ונחזור אליכם.",
+  },
+  en: {
+    title: "Weekly Practices on Zoom - Maitreya Sangha Israel",
+    description:
+      "The weekly Zoom practice schedule of Maitreya Sangha Israel - Tummo, Tara, Chenrezig, Amitayus, Yamantaka and Vajrayogini. Open to newcomers - leave your details and we'll get back to you.",
+  },
+} as const;
 
 /** The members' page (with Zoom links) - unlisted. */
-const SanghaSchedule = () => {
-  useRetreatSEO({
-    title: "מאיטרייה סנגהה ישראל | לו״ז תרגולים",
-    description: "לוח מפגשי התרגול השבועיים בזום של מאיטרייה סנגהה ישראל - תרגולי הקהילה ומפגשי לימוד עם המורים.",
-    keywords: "תרגול שבועי, זום, טומו, מאיטרייה סנגהה ישראל",
-    url: "https://maitreya.org.il/practices",
-    ogImage: "https://maitreya.org.il/og-default.png",
-    locale: "he_IL",
-  });
+const SanghaSchedule = ({ lang }: { lang: PracticesLang }) => {
+  const en = lang === "en";
+  useRetreatSEO(
+    en
+      ? {
+          title: "Maitreya Sangha Israel | Practice Schedule",
+          description: "The weekly Zoom practice schedule of Maitreya Sangha Israel.",
+          keywords: "weekly practice, Zoom, Tummo, Maitreya Sangha Israel",
+          url: "https://maitreya.org.il/en/practices",
+          ogImage: "https://maitreya.org.il/og-default.png",
+          locale: "en_US",
+        }
+      : {
+          title: "מאיטרייה סנגהה ישראל | לו״ז תרגולים",
+          description: "לוח מפגשי התרגול השבועיים בזום של מאיטרייה סנגהה ישראל - תרגולי הקהילה ומפגשי לימוד עם המורים.",
+          keywords: "תרגול שבועי, זום, טומו, מאיטרייה סנגהה ישראל",
+          url: "https://maitreya.org.il/practices",
+          ogImage: "https://maitreya.org.il/og-default.png",
+          locale: "he_IL",
+        },
+  );
 
   // Keep the members' schedule (Zoom links) out of search results.
   useEffect(() => {
@@ -738,33 +860,47 @@ const SanghaSchedule = () => {
   }, []);
 
   return (
-    <div dir="rtl" className="min-h-screen font-body" style={{ background: COLORS.pageBg }}>
+    <div dir={en ? "ltr" : "rtl"} lang={lang} className="min-h-screen font-body" style={{ background: COLORS.pageBg }}>
       <div className="mx-auto max-w-5xl px-4 py-8 md:py-12">
-        <ScheduleCard variant="sangha" />
+        <ScheduleCard variant="sangha" lang={lang} />
       </div>
     </div>
   );
 };
 
 /** The open website's page: same timetable, no links, join form. */
-const PublicSchedule = () => (
-  <SiteLayout lang="he" title={PUBLIC_SEO.title} description={PUBLIC_SEO.description} path="/weekly-practice">
+const PublicSchedule = ({ lang }: { lang: PracticesLang }) => (
+  <SiteLayout
+    lang={lang}
+    title={PUBLIC_SEO[lang].title}
+    description={PUBLIC_SEO[lang].description}
+    path={lang === "en" ? "/en/weekly-practice" : "/weekly-practice"}
+  >
     <div className="mx-auto max-w-5xl px-4 py-8 md:py-12">
-      <ScheduleCard variant="public" />
-      <JoinPracticeForm />
+      <ScheduleCard variant="public" lang={lang} />
+      <JoinPracticeForm lang={lang} />
     </div>
   </SiteLayout>
 );
 
-const WeeklyPractices = ({ variant = "sangha" }: { variant?: PracticesVariant }) =>
-  variant === "public" ? <PublicSchedule /> : <SanghaSchedule />;
+const WeeklyPractices = ({
+  variant = "sangha",
+  lang = "he",
+}: {
+  variant?: PracticesVariant;
+  lang?: PracticesLang;
+}) => (variant === "public" ? <PublicSchedule lang={lang} /> : <SanghaSchedule lang={lang} />);
 
-/** The timetable card itself, shared by both variants. */
-const ScheduleCard = ({ variant }: { variant: PracticesVariant }) => {
+/** The timetable card itself, shared by both variants and both languages. */
+const ScheduleCard = ({ variant, lang }: { variant: PracticesVariant; lang: PracticesLang }) => {
   const linked = variant === "sangha";
+  const en = lang === "en";
+  const t = T[lang];
+  const dayLabel = (day: string) => (en ? DAY_EN[day] ?? day : day);
 
   // Standing schedule with any active per-week override applied (auto-reverts).
-  const { schedule, notes } = effectiveSchedule(new Date());
+  // Override notes are written in Hebrew, so the English page shows only `noteEn`.
+  const { schedule, notes } = effectiveSchedule(new Date(), lang);
 
   return (
     <div className="rounded-2xl p-6 shadow-sm md:p-10" style={{ background: COLORS.cardBg }}>
@@ -773,7 +909,7 @@ const ScheduleCard = ({ variant }: { variant: PracticesVariant }) => {
             <div>
               {/* The public variant sits inside the site header, which already carries the logo */}
               {linked && (
-                <Link to="/" aria-label="לדף הבית" className="inline-block">
+                <Link to={en ? "/en" : "/"} aria-label={t.homeAria} className="inline-block">
                   <img
                     src={maitreyaLogo}
                     alt="Maitreya Sangha Israel"
@@ -785,16 +921,16 @@ const ScheduleCard = ({ variant }: { variant: PracticesVariant }) => {
                 className="font-heading text-4xl font-semibold leading-none md:text-5xl"
                 style={{ color: COLORS.ink }}
               >
-                תרגולים שבועיים
+                {t.h1}
               </h1>
             </div>
             <div
               className="text-sm leading-relaxed md:text-base"
-              style={{ color: COLORS.muted, textAlign: "left" }}
+              style={{ color: COLORS.muted, textAlign: en ? "right" : "left" }}
             >
-              לוח תרגולים קבועים בזום
+              {t.sub1}
               <br />
-              אוקטובר - נובמבר 2026
+              {t.sub2}
             </div>
           </header>
 
@@ -815,7 +951,15 @@ const ScheduleCard = ({ variant }: { variant: PracticesVariant }) => {
             </span>
             <p className="text-base font-bold leading-snug md:text-lg" style={{ color: "#7A5A12" }}>
               {linked ? (
-                "להצטרפות למפגש בזום, לחצו על התרגול הרצוי"
+                t.clickHint
+              ) : en ? (
+                <>
+                  The sessions are on Zoom and open to newcomers.{" "}
+                  <a href="#join" className="underline decoration-1 underline-offset-2 hover:text-[#C15C86]">
+                    Leave your details below
+                  </a>{" "}
+                  and we'll get back to you with everything you need.
+                </>
               ) : (
                 <>
                   המפגשים מתקיימים בזום ופתוחים למצטרפים חדשים.{" "}
@@ -848,16 +992,16 @@ const ScheduleCard = ({ variant }: { variant: PracticesVariant }) => {
               <div key={c} className="inline-flex items-center gap-2">
                 <span className="h-3.5 w-3.5 rounded" style={{ background: CATEGORY[c].bar }} />
                 <span className="text-sm font-bold" style={{ color: CATEGORY[c].legendText }}>
-                  {CATEGORY[c].label}
+                  {en ? CATEGORY[c].labelEn : CATEGORY[c].label}
                 </span>
               </div>
             ))}
-            <div className="inline-flex items-center gap-2 lg:mr-auto">
+            <div className={`inline-flex items-center gap-2 ${en ? "lg:ml-auto" : "lg:mr-auto"}`}>
               <Pill bg={COLORS.beginnerBg} color={COLORS.beginnerText}>
-                מתחילים
+                {t.beginners}
               </Pill>
               <span className="text-sm font-semibold" style={{ color: COLORS.muted }}>
-                מומלץ למתחילים
+                {t.beginnersLegend}
               </span>
             </div>
           </div>
@@ -870,7 +1014,7 @@ const ScheduleCard = ({ variant }: { variant: PracticesVariant }) => {
               {PERIODS.map((p) => (
                 <div key={p.key} className="flex flex-col items-center justify-end pb-1">
                   <span className="font-heading text-xl font-semibold" style={{ color: COLORS.ink }}>
-                    {p.label}
+                    {en ? p.labelEn : p.label}
                   </span>
                   <span
                     className="text-xs font-bold"
@@ -893,10 +1037,10 @@ const ScheduleCard = ({ variant }: { variant: PracticesVariant }) => {
                   className="flex items-center font-heading text-2xl font-semibold"
                   style={{ color: COLORS.ink }}
                 >
-                  {row.day}
+                  {dayLabel(row.day)}
                 </div>
                 {PERIODS.map((p) => (
-                  <PeriodCell key={p.key} sessions={row[p.key]} linked={linked} />
+                  <PeriodCell key={p.key} sessions={row[p.key]} linked={linked} lang={lang} />
                 ))}
               </div>
             ))}
@@ -907,16 +1051,16 @@ const ScheduleCard = ({ variant }: { variant: PracticesVariant }) => {
             {schedule.filter(hasSessions).map((row) => (
               <div key={row.day} className="border-t py-4" style={{ borderColor: COLORS.border }}>
                 <h2 className="mb-3 font-heading text-2xl font-semibold" style={{ color: COLORS.ink }}>
-                  {row.day}
+                  {dayLabel(row.day)}
                 </h2>
                 <div className="flex flex-col gap-3">
                   {PERIODS.flatMap((p) =>
                     row[p.key].map((s, i) => (
                       <div key={`${p.key}-${i}`}>
                         <div className="mb-1 text-xs font-bold" style={{ color: COLORS.periodTime }}>
-                          {p.label}
+                          {en ? p.labelEn : p.label}
                         </div>
-                        <SessionCard s={s} linked={linked} />
+                        <SessionCard s={s} linked={linked} lang={lang} />
                       </div>
                     )),
                   )}
@@ -931,7 +1075,7 @@ const ScheduleCard = ({ variant }: { variant: PracticesVariant }) => {
             style={{ color: COLORS.periodTime }}
           >
             <span className="h-px w-6" style={{ background: COLORS.footerLine }} />
-            מאיטרייה סנגהה ישראל · maitreya.org.il
+            {t.footer}
             <span className="h-px w-6" style={{ background: COLORS.footerLine }} />
           </footer>
     </div>
