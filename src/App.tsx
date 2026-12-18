@@ -38,6 +38,7 @@ const RideOfferTelAviv = lazy(() => import("./pages/RideOfferTelAviv"));
 const RideOfferEinGedi = lazy(() => import("./pages/RideOfferEinGedi"));
 const FeedbackDec2026 = lazy(() => import("./pages/FeedbackDec2026"));
 const TablePay = lazy(() => import("./pages/TablePay"));
+const PersonalPay = lazy(() => import("./pages/PersonalPay"));
 const QrCheckin = lazy(() => import("./pages/QrCheckin"));
 const QrForward = lazy(() => import("./pages/QrForward"));
 const PracticeJoinTelAviv = lazy(() => import("./pages/PracticeJoinTelAviv"));
@@ -183,6 +184,8 @@ const AppRoutes = () => (
       <Route path="/en/qr/dana-ein-gedi" element={<TablePay slug="dana-ein-gedi" lang="en" />} />
       <Route path="/qr/dana-teachers" element={<TablePay slug="dana-teachers" lang="he" />} />
       <Route path="/en/qr/dana-teachers" element={<TablePay slug="dana-teachers" lang="en" />} />
+      {/* Hidden personal payment pages in USD (18.12.2026) - see PersonalPay.tsx */}
+      <Route path="/en/pay/andrea-ein-gedi-x4p9" element={<PersonalPay slug="andrea-ein-gedi-x4p9" />} />
       <Route path="/qr/mala" element={<TablePay slug="mala" lang="he" />} />
       <Route path="/en/qr/mala" element={<TablePay slug="mala" lang="en" />} />
       <Route path="/qr/book-buddhism" element={<TablePay slug="book-buddhism" lang="he" />} />
